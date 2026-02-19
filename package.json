@@ -1,0 +1,62 @@
+{
+  "name": "angular-di-converter",
+  "displayName": "Angular DI Converter",
+  "description": "Convert Angular constructor DI to inject() syntax",
+  "version": "0.0.1",
+  "publisher": "Sathish Kotha",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onCommand:angular-di-converter.convert",
+    "onCommand:angular-di-converter.convertSelection"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sathishchary/angular-di-converter.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "license": "MIT",
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "angular-di-converter.convert",
+        "title": "Convert Constructor DI to inject()"
+      },
+      {
+        "command": "angular-di-converter.convertSelection",
+        "title": "Convert Selected DI to inject()"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "angular-di-converter.convertSelection",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "angular-di-converter.convertSelection",
+          "when": "editorHasSelection",
+          "group": "1_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
